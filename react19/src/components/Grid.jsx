@@ -3,6 +3,9 @@ import '@progress/kendo-theme-default/dist/all.css'
 
 function Grid({ data = [], columns = [], ...gridProps }) {
   return (
+    <div>
+
+    
     <KendoGrid data={data} {...gridProps}>
       {columns.map((column, index) => (
         <GridColumn
@@ -11,6 +14,7 @@ function Grid({ data = [], columns = [], ...gridProps }) {
         />
       ))}
     </KendoGrid>
+    </div>
   )
 }
 
