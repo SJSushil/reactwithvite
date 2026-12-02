@@ -3,11 +3,13 @@ import { useState } from 'react'
 // import reactLogo from './assets/react.svg'
 // import viteLogo from './assets/vite.svg'
 import Button from './components/Button.jsx'
+import Dropdown from './components/Dropdown.jsx'
 import PaginatedGrid from './components/PaginatedGrid.jsx'
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [department, setDepartment] = useState('Engineering')
   const departments = ['Engineering', 'Research', 'Product', 'Operations']
   const locations = ['New York', 'London', 'Toronto', 'Sydney']
   const teams = ['Platform', 'Analytics', 'Web', 'Infrastructure']
@@ -58,6 +60,13 @@ function App() {
       <h1>counter {count}</h1>
       <Button onClick={() => setCount(count + 1)}>Increment+</Button>
       <Button onClick={() => setCount(count - 1)}>Decrement-</Button>
+      <Dropdown
+        label="Department"
+        data={departments}
+        value={department}
+        onChange={(event) => setDepartment(event.value)}
+      />
+      <p>Selected department: {department}</p>
       <PaginatedGrid data={rows} columns={columns} pageSize={5} />
     </>
   )
